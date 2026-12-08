@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Solutions — Business Management</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="https://cloudflare.com">
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-main: #111111;
+      --text-muted: #555555;
+      --logo-color: #9e9e9e;
+      --orange: #e66111;
+      --green: #80c904;
+      --teal: #29c5b8;
+      --footer-bg: #333333;
+      --footer-text: #cccccc;
+      --font-heading: 'Montserrat', sans-serif;
+      --font-body: 'Open Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header {
+      padding: 28px 0;
+      background-color: var(--bg-color);
+    }
+
+    .header__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--logo-color);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .nav__list {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+    }
+
+    .nav__link {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 400;
+      transition: color 0.2s ease;
+    }
+
+    .nav__link:hover,
+    .nav__link--active {
+      color: var(--orange);
+    }
+
+    .nav__close,
+    .burger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .burger {
+      flex-direction: column;
+      justify-content: space-between;
+      width: 28px;
+      height: 20px;
+    }
+
+    .burger span {
+      display: block;
+      width: 100%;
+      height: 3px;
+      background-color: var(--text-main);
+      border-radius: 2px;
+    }
+
+    .main {
+      flex: 1;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 36px 0 48px;
+    }
+
+    .hero__title {
+      font-family: var(--font-heading);
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 22px;
+      color: var(--text-main);
+    }
+
+    .hero__text {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 22px;
+      line-height: 1.7;
+    }
+
+    .hero__credit {
+      font-size: 16px;
+      color: var(--text-main);
+    }
+
+    .hero__credit a {
+      color: var(--text-main);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      transition: opacity 0.2s ease;
+    }
+
+    .hero__credit a:hover {
+      opacity: 0.7;
+    }
+
+    .services {
+      padding-bottom: 70px;
+    }
+
+    .services__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 28px;
+      color: #ffffff;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
+    }
+
+    .card--photo {
+      background-size: cover;
+      background-position: center;
+      filter: grayscale(100%);
+    }
+
+    .card__overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.45);
+      z-index: 1;
+    }
+
+    .card--orange { background-color: var(--orange); }
+    .card--green { background-color: var(--green); }
+    .card--teal { background-color: var(--teal); }
+
+    .card__content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      height: 64%;
+      width: 100%;
+    }
+
+    .card__title {
+      font-family: var(--font-heading);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .card__icon {
+      font-size: 76px;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.7);
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .card:hover .card__icon {
+      transform: scale(1.08);
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .footer {
+      background-color: var(--footer-bg);
+      color: var(--footer-text);
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: auto;
+    }
+
+    .footer__text {
+      font-size: 14px;
+      max-width: 440px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 992px) {
+      .services__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero__title {
+        font-size: 34px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .burger {
+        display: flex;
+      }
+
+      .nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 260px;
+        height: 100vh;
+        background-color: #222222;
+        padding: 64px 30px;
+        transition: right 0.3s ease;
+        z-index: 100;
+      }
+
+      .nav.active {
+        right: 0;
+      }
+
+      .nav__close {
+        display: block;
+        position: absolute;
+        top: 14px;
+        right: 20px;
+        font-size: 36px;
+        color: #ffffff;
+      }
+
+      .nav__list {
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .nav__link {
+        color: #ffffff;
+        font-size: 18px;
+      }
+
+      .hero {
+        padding: 24px 0 36px;
+      }
+
+      .hero__title {
+        font-size: 28px;
+      }
+
+      .hero__text {
+        font-size: 15px;
+      }
+
+      .services {
+        padding-bottom: 50px;
+      }
+
+      .services__grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header" id="home">
+    <div class="container header__inner">
+      <a href="#home" class="logo">logo</a>
+
+      <nav class="nav" id="navMenu">
+        <button class="nav__close" id="closeMenu" aria-label="Close menu">&times;</button>
+        <ul class="nav__list">
+          <li><a href="#home" class="nav__link nav__link--active">Home</a></li>
+          <li><a href="#about" class="nav__link">About Company</a></li>
+        </ul>
+      </nav>
+
+      <button class="burger" id="openMenu" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="hero" id="about">
+      <div class="container">
+        <h1 class="hero__title">We'll help manage your business</h1>
+        <p class="hero__text">
+          Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa
+        </p>
+        <p class="hero__credit">
+          Images from <a href="https://freepik.com" target="_blank" rel="noopener noreferrer">Freepik</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="services">
+      <div class="container">
+        <div class="services__grid">
+
+          <article class="card card--photo" style="background-image: url('https://unsplash.com');">
+            <div class="card__overlay"></div>
+            <div class="card__content">
+              <h2 class="card__title">CONSULTATIONS</h2>
+              <i class="fa-solid fa-coins card__icon"></i>
+            </div>
+          </article>
+
+          <article class="card card--orange">
+            <div class="card__content">
+              <h2 class="card__title">STRATEGY</h2>
+              <i class="fa-solid fa-chess-knight card__icon"></i>
+            </div>
+          </article>
+
+          <article class="card card--photo" style="background-image: url('https://unsplash.com');">
+            <div class="card__overlay"></div>
+            <div class="card__content">
+              <h2 class="card__title">INVESTMENT</h2>
+              <i class="fa-solid fa-hand-holding-dollar card__icon"></i>
+            </div>
+          </article>
+
+          <article class="card card--green">
+            <div class="card__content">
+              <h2 class="card__title">MARKETING</h2>
+              <i class="fa-solid fa-bullhorn card__icon"></i>
+            </div>
+          </article>
+
+          <article class="card card--photo" style="background-image: url('https://unsplash.com');">
+            <div class="card__overlay"></div>
+            <div class="card__content">
+              <h2 class="card__title">STARTUPS</h2>
+              <i class="fa-solid fa-rocket card__icon"></i>
+            </div>
+          </article>
+
+          <article class="card card--teal">
+            <div class="card__content">
+              <h2 class="card__title">ANTI-CRISIS</h2>
+              <i class="fa-solid fa-money-bill-trend-up card__icon"></i>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__text">
+
+
